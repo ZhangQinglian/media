@@ -21,6 +21,12 @@ buildscript {
     google()
     mavenCentral()
   }
+  configurations.classpath {
+    // Gradle 9.3.x 内嵌 Kotlin 2.2.21 把 org.jetbrains:annotations 严格钉在 13.0，
+    // 而 AGP 9.1（经 build-logic 进入本 buildscript classpath）要求 23.0.0，二者不可共存。
+    // 排除后者带来的 annotations 传递依赖，只保留 Gradle 内嵌的 13.0 即可正常编译。
+    exclude(group = "org.jetbrains", module = "annotations")
+  }
   dependencies {
     // Use the legacy 'buildscript' classpath mechanism instead of the modern 'plugins' block
     // because version 1.2.4 of the strict-version-matcher-plugin is currently only available
